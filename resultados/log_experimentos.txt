@@ -1,0 +1,107 @@
+Semente: 2026
+
+CURVAS DE BER (simulada x teórica)
+  cada ponto: até 200 erros ou 20,000,000 bits; pontos com BER teórica < 1e-7 não são simulados (exigiriam bilhões de bits)
+
+  BPSK + NRZ  (1 bit/s/Hz)
+    Eb/N0     SNR         bits   erros   BER sim.  BER teór.
+     0 dB  0.00 dB    1,000,000   79163  7.916e-02  7.865e-02
+     1 dB  1.00 dB    1,000,000   56183  5.618e-02  5.628e-02
+     2 dB  2.00 dB    1,000,000   37786  3.779e-02  3.751e-02
+     3 dB  3.00 dB    1,000,000   22988  2.299e-02  2.288e-02
+     4 dB  4.00 dB    1,000,000   12661  1.266e-02  1.250e-02
+     5 dB  5.00 dB    1,000,000    6092  6.092e-03  5.954e-03
+     6 dB  6.00 dB    1,000,000    2319  2.319e-03  2.388e-03
+     7 dB  7.00 dB    1,000,000     808  8.080e-04  7.727e-04
+     8 dB  8.00 dB    2,000,000     373  1.865e-04  1.909e-04
+     9 dB  9.00 dB    6,000,000     220  3.667e-05  3.363e-05
+    10 dB 10.00 dB   20,000,000      87  4.350e-06  3.872e-06
+    11 dB 11.00 dB   20,000,000       5  2.500e-07  2.613e-07
+    12 dB 12.00 dB            0       0          -  9.006e-09
+    13 dB 13.00 dB            0       0          -  1.333e-10
+    14 dB 14.00 dB            0       0          -  6.810e-13
+
+  BPSK + Manchester  (0.5 bit/s/Hz)
+    Eb/N0     SNR         bits   erros   BER sim.  BER teór.
+     0 dB -3.01 dB    1,000,000   78533  7.853e-02  7.865e-02
+     1 dB -2.01 dB    1,000,000   56442  5.644e-02  5.628e-02
+     2 dB -1.01 dB    1,000,000   37544  3.754e-02  3.751e-02
+     3 dB -0.01 dB    1,000,000   22736  2.274e-02  2.288e-02
+     4 dB  0.99 dB    1,000,000   12619  1.262e-02  1.250e-02
+     5 dB  1.99 dB    1,000,000    5895  5.895e-03  5.954e-03
+     6 dB  2.99 dB    1,000,000    2485  2.485e-03  2.388e-03
+     7 dB  3.99 dB    1,000,000     759  7.590e-04  7.727e-04
+     8 dB  4.99 dB    2,000,000     366  1.830e-04  1.909e-04
+     9 dB  5.99 dB    7,000,000     230  3.286e-05  3.363e-05
+    10 dB  6.99 dB   20,000,000      72  3.600e-06  3.872e-06
+    11 dB  7.99 dB   20,000,000       6  3.000e-07  2.613e-07
+    12 dB  8.99 dB            0       0          -  9.006e-09
+    13 dB  9.99 dB            0       0          -  1.333e-10
+    14 dB 10.99 dB            0       0          -  6.810e-13
+
+  16-QAM + NRZ  (4 bit/s/Hz)
+    Eb/N0     SNR         bits   erros   BER sim.  BER teór.
+     0 dB  6.02 dB    1,000,000  141104  1.411e-01  1.410e-01
+     1 dB  7.02 dB    1,000,000  119798  1.198e-01  1.190e-01
+     2 dB  8.02 dB    1,000,000   97653  9.765e-02  9.774e-02
+     3 dB  9.02 dB    1,000,000   77612  7.761e-02  7.745e-02
+     4 dB 10.02 dB    1,000,000   58702  5.870e-02  5.862e-02
+     5 dB 11.02 dB    1,000,000   41746  4.175e-02  4.189e-02
+     6 dB 12.02 dB    1,000,000   27808  2.781e-02  2.787e-02
+     7 dB 13.02 dB    1,000,000   16864  1.686e-02  1.697e-02
+     8 dB 14.02 dB    1,000,000    9239  9.239e-03  9.247e-03
+     9 dB 15.02 dB    1,000,000    4358  4.358e-03  4.390e-03
+    10 dB 16.02 dB    1,000,000    1736  1.736e-03  1.754e-03
+    11 dB 17.02 dB    1,000,000     550  5.500e-04  5.647e-04
+    12 dB 18.02 dB    2,000,000     282  1.410e-04  1.387e-04
+    13 dB 19.02 dB    9,000,000     224  2.489e-05  2.423e-05
+    14 dB 20.02 dB   20,000,000      60  3.000e-06  2.763e-06
+
+  16-QAM + Manchester  (2 bit/s/Hz)
+    Eb/N0     SNR         bits   erros   BER sim.  BER teór.
+     0 dB  3.01 dB    1,000,000  103204  1.032e-01  1.030e-01
+     1 dB  4.01 dB    1,000,000   77807  7.781e-02  7.791e-02
+     2 dB  5.01 dB    1,000,000   56075  5.607e-02  5.564e-02
+     3 dB  6.01 dB    1,000,000   36822  3.682e-02  3.699e-02
+     4 dB  7.01 dB    1,000,000   22349  2.235e-02  2.249e-02
+     5 dB  8.01 dB    1,000,000   11981  1.198e-02  1.224e-02
+     6 dB  9.01 dB    1,000,000    5794  5.794e-03  5.804e-03
+     7 dB 10.01 dB    1,000,000    2374  2.374e-03  2.314e-03
+     8 dB 11.01 dB    1,000,000     789  7.890e-04  7.432e-04
+     9 dB 12.01 dB    2,000,000     340  1.700e-04  1.819e-04
+    10 dB 13.01 dB    7,000,000     204  2.914e-05  3.167e-05
+    11 dB 14.01 dB   20,000,000      81  4.050e-06  3.594e-06
+    12 dB 15.01 dB   20,000,000       4  2.000e-07  2.381e-07
+    13 dB 16.01 dB            0       0          -  8.015e-09
+    14 dB 17.01 dB            0       0          -  1.152e-10
+
+MENSAGEM DE TESTE: "Redes de Computadores - UNISINOS 2026"
+  BPSK + NRZ
+     2 dB  RE`es·d% C·mp}taeorec - UNISInNS 202·   (12 bits errados)
+     6 dB  Redes de Computadores - UNISINOS 2026   (0 bits errados)
+    10 dB  Redes de Computadores - UNISINOS 2026   (0 bits errados)
+  BPSK + Manchester
+     2 dB  ·%deg"d% Aompup·dores , ]·IS·NO· 202'   (16 bits errados)
+     6 dB  Redes de Computadores - UNISINOS 0026   (1 bits errados)
+    10 dB  Redes de Computadores - UNISINOS 2026   (0 bits errados)
+  16-QAM + NRZ
+     2 dB  ·gdeq!de So-·uTa`·rew i UNI··JNS r026   (20 bits errados)
+     6 dB  Redes de C·9putadoves -`UOIsI·OS 2026   (9 bits errados)
+    10 dB  Redes de Computadores - UNISINOS 2026   (0 bits errados)
+  16-QAM + Manchester
+     2 dB  Redes fe CompU·ador%s - ·OI·Ik^r 2027   (17 bits errados)
+     6 dB  Redes de Computadords - UNISINOS 2026   (1 bits errados)
+    10 dB  Redes de Computadores - UNISINOS 2026   (0 bits errados)
+
+EFICIÊNCIA ESPECTRAL x Eb/N0 NECESSÁRIO PARA BER = 1e-5
+  esquema                  bit/s/Hz  Eb/N0 (teoria)  limite de Shannon  distância
+  BPSK + NRZ                      1         9.59 dB            0.00 dB    9.59 dB
+  BPSK + Manchester             0.5         9.59 dB           -0.82 dB   10.41 dB
+  16-QAM + NRZ                    4        13.43 dB            5.74 dB    7.69 dB
+  16-QAM + Manchester             2        10.56 dB            1.76 dB    8.80 dB
+
+GRÁFICOS
+  gráfico salvo: ber_ebn0.png
+  gráfico salvo: ber_snr.png
+  gráfico salvo: constelacoes.png
+  gráfico salvo: eficiencia_shannon.png

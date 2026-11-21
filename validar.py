@@ -8,6 +8,7 @@ import numpy as np
 from canal import awgn
 from codigo_linha import CODIGOS, manchester_codificar, manchester_pares_invalidos
 from fonte import bits_aleatorios, bits_para_texto, texto_para_bits
+from formato import br, cient, inteiro
 from metricas import ber_teorica, ebn0_necessario
 from modulacao import MODULACOES
 from sistema import transmitir
@@ -45,7 +46,7 @@ def main() -> None:
     for nome, mod in MODULACOES.items():
         chips = bits_aleatorios(400_000, rng)
         es = np.mean(np.abs(mod.modular(chips)) ** 2)
-        caso(f"{mod.nome}: energia média por símbolo = 1", abs(es - 1) < 0.01, f"medida: {es:.4f}")
+        caso(f"{mod.nome}: energia média por símbolo = 1", abs(es - 1) < 0.01, f"medida: {br(es, 4)}")
 
     tabela = MODULACOES["16qam"].modular(np.array(
         [(i >> b) & 1 for i in range(16) for b in (3, 2, 1, 0)], dtype=np.uint8))
@@ -57,14 +58,14 @@ def main() -> None:
 
     simbolos = np.ones(1_000_000, dtype=complex)
     medido = -10 * np.log10(np.mean(np.abs(awgn(simbolos, 10, rng) - simbolos) ** 2))
-    caso("AWGN: SNR medida = SNR pedida (10 dB)", abs(medido - 10) < 0.05, f"medida: {medido:.3f} dB")
+    caso("AWGN: SNR medida = SNR pedida (10 dB)", abs(medido - 10) < 0.05, f"medida: {br(medido, 3)} dB")
 
     print("\nCADEIA COMPLETA SEM RUÍDO (BER tem de ser 0, também com bits que não fecham um símbolo)")
     for m, c in ESQUEMAS:
         erros = max(transmitir(bits_aleatorios(n, rng), m, c, None, rng).ber for n in (1, 7, 1001))
         caso(f"{MODULACOES[m].nome} + {CODIGOS[c].nome}", erros == 0)
 
-    print(f"\nBER SIMULADA x TEORIA ({N_BITS:,} bits; tolerância de 4 desvios-padrão)".replace(",", "."))
+    print(f"\nBER SIMULADA x TEORIA ({inteiro(N_BITS)} bits; tolerância de 4 desvios-padrão)")
     print(f"  {'Eb/N0':>12}{'simulada':>12}{'teórica':>12}")
     for m, c in ESQUEMAS:
         print(f"  {MODULACOES[m].nome} + {CODIGOS[c].nome}")
@@ -74,7 +75,7 @@ def main() -> None:
             teo = ber_teorica(m, c, e)
             ok = abs(sim - teo) <= 4 * math.sqrt(teo * (1 - teo) / N_BITS)
             resultados.append(ok)
-            print(f"  {e:>9} dB{sim:>12.3e}{teo:>12.3e}  [{'OK' if ok else 'FALHOU'}]")
+            print(f"  {e:>9} dB{cient(sim):>12}{cient(teo):>12}  [{'OK' if ok else 'FALHOU'}]")
 
     print("\nCONSTATAÇÃO: 16-QAM + Manchester")
     chips = CODIGOS["manchester"].codificar(bits_aleatorios(100_000, rng))
@@ -83,7 +84,7 @@ def main() -> None:
 
     print("\nEb/N0 teórico para BER = 10^-5")
     for m, c in ESQUEMAS:
-        print(f"  {MODULACOES[m].nome + ' + ' + CODIGOS[c].nome:<24}{ebn0_necessario(m, c):6.2f} dB")
+        print(f"  {MODULACOES[m].nome + ' + ' + CODIGOS[c].nome:<24}{br(ebn0_necessario(m, c)):>6} dB")
 
     print(f"\nResultado: {sum(resultados)}/{len(resultados)} verificações OK")
     sys.exit(0 if all(resultados) else 1)

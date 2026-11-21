@@ -20,6 +20,7 @@ import numpy as np
 from canal import awgn, ebn0_para_snr_db
 from codigo_linha import CODIGOS
 from fonte import bits_aleatorios, bits_para_texto, texto_para_bits
+from formato import br, cient, curto, inteiro
 from metricas import ber_teorica, ebn0_necessario, eficiencia_espectral, limite_shannon_ebn0_db
 from modulacao import MODULACOES
 from sistema import transmitir
@@ -76,12 +77,12 @@ def medir_ber(m: str, c: str, ebn0_db: float, rng, min_erros: int, max_bits: int
 
 def curvas_ber(rng, min_erros: int, max_bits: int) -> list[dict]:
     print("CURVAS DE BER (simulada x teórica)")
-    print(f"  cada ponto: até {min_erros} erros ou {max_bits:,} bits; pontos com BER teórica < 1e-7 "
+    print(f"  cada ponto: até {min_erros} erros ou {inteiro(max_bits)} bits; pontos com BER teórica < 10^-7 "
           "não são simulados (exigiriam bilhões de bits)\n")
     linhas = []
     for m, c in ESQUEMAS:
         eta = eficiencia(m, c)
-        print(f"  {nome(m, c)}  ({eta:g} bit/s/Hz)")
+        print(f"  {nome(m, c)}  ({curto(eta)} bit/s/Hz)")
         print(f"  {'Eb/N0':>7}{'SNR':>8}{'bits':>13}{'erros':>8}{'BER sim.':>11}{'BER teór.':>11}")
         for e in EBN0_DB:
             teo = ber_teorica(m, c, e)
@@ -91,8 +92,8 @@ def curvas_ber(rng, min_erros: int, max_bits: int) -> list[dict]:
             linhas.append(dict(modulacao=MODULACOES[m].nome, codigo=CODIGOS[c].nome, ebn0_db=e,
                                snr_db=round(snr, 3), bits=total, erros=erros,
                                ber_simulada=sim, ber_teorica=teo))
-            sim_txt = f"{sim:.3e}" if total else "-"
-            print(f"  {e:>4} dB{snr:>6.2f} dB{total:>13,}{erros:>8}{sim_txt:>11}{teo:>11.3e}")
+            sim_txt = cient(sim) if total else "-"
+            print(f"  {e:>4} dB{br(snr):>6} dB{inteiro(total):>13}{erros:>8}{sim_txt:>11}{cient(teo):>11}")
         print()
     return linhas
 
@@ -105,19 +106,20 @@ def mensagem_teste(rng) -> None:
         for e in EBN0_MENSAGEM:
             r = transmitir(bits, m, c, e, rng)
             erros = int(np.count_nonzero(bits != r.bits_recebidos))
-            print(f"    {e:>2} dB  {bits_para_texto(r.bits_recebidos)}   ({erros} bits errados)")
+            print(f"    {e:>2} dB  {bits_para_texto(r.bits_recebidos)}   "
+                  f"({erros} {'bit errado' if erros == 1 else 'bits errados'})")
     print()
 
 
 def resumo_eficiencia() -> list[tuple]:
-    print("EFICIÊNCIA ESPECTRAL x Eb/N0 NECESSÁRIO PARA BER = 1e-5")
+    print("EFICIÊNCIA ESPECTRAL x Eb/N0 NECESSÁRIO PARA BER = 10^-5")
     print(f"  {'esquema':<24}{'bit/s/Hz':>9}{'Eb/N0 (teoria)':>16}{'limite de Shannon':>19}{'distância':>11}")
     dados = []
     for m, c in ESQUEMAS:
         eta = eficiencia(m, c)
         req, lim = ebn0_necessario(m, c), limite_shannon_ebn0_db(eta)
         dados.append((m, c, eta, req, lim))
-        print(f"  {nome(m, c):<24}{eta:>9g}{req:>13.2f} dB{lim:>16.2f} dB{req - lim:>8.2f} dB")
+        print(f"  {nome(m, c):<24}{curto(eta):>9}{br(req):>13} dB{br(lim):>16} dB{br(req - lim):>8} dB")
     print()
     return dados
 
@@ -148,6 +150,15 @@ def preparar_matplotlib():
     return plt
 
 
+def virgula(*eixos) -> None:
+    """Marcas dos eixos lineares com vírgula decimal (0,5 em vez de 0.5)."""
+    from matplotlib.ticker import FuncFormatter
+    fmt = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",").replace("-", "−"))
+    for ax in eixos:
+        ax.xaxis.set_major_formatter(fmt)
+        ax.yaxis.set_major_formatter(fmt)
+
+
 def salvar(plt, fig, pasta: Path, arquivo: str) -> None:
     fig.savefig(pasta / arquivo, bbox_inches="tight", pad_inches=0.2)
     plt.close(fig)
@@ -169,7 +180,7 @@ def grafico_ber(plt, linhas: list[dict], pasta: Path, eixo: str) -> None:
         tamanho = 10 if (m, c) == ("bpsk", "nrz") else 6
         ax.plot([s[0] for s in sim], [s[1] for s in sim], linestyle="none", marker=MARCADORES[k],
                 markersize=tamanho, color=CORES[k], markeredgecolor="white", markeredgewidth=1,
-                label=f"{nome(m, c)} ({eficiencia(m, c):g} bit/s/Hz)", zorder=3)
+                label=f"{nome(m, c)} ({curto(eficiencia(m, c))} bit/s/Hz)", zorder=3)
     ax.plot([], [], color=MUDA, linewidth=1.6, label="linhas: teoria · marcadores: simulação")
     ax.set_yscale("log")
     ax.set_ylim(1e-6, 0.5)
@@ -204,6 +215,7 @@ def grafico_constelacoes(plt, rng, pasta: Path, ebn0_db: float = 10) -> None:
         ax.set_xlim(-1.7, 1.7)
         ax.set_ylim(-1.7, 1.7)
         ax.set_xlabel("I (em fase)")
+        virgula(ax)
     eixos[0].set_ylabel("Q (em quadratura)")
     fig.suptitle(f"Constelações recebidas com Eb/N0 = {ebn0_db:g} dB (x = símbolo ideal)",
                  x=0.02, ha="left", fontsize=12, fontweight="bold", color=TINTA)
@@ -217,19 +229,20 @@ def grafico_eficiencia(plt, dados: list[tuple], pasta: Path) -> None:
     limite = [limite_shannon_ebn0_db(e) for e in etas]
     ax.fill_betweenx(etas, -2, limite, color="#d03b3b", alpha=0.06, linewidth=0)
     ax.plot(limite, etas, color=TINTA, linestyle=(0, (5, 3)), linewidth=1.4)
-    ax.text(4.6, 3.3, "limite de Shannon", color=TINTA, fontsize=9, rotation=52)
+    # rótulo à direita da linha, paralelo a ela (em η = 3 o limite está em 3,7 dB)
+    ax.text(5.0, 2.75, "limite de Shannon", color=TINTA, fontsize=9, rotation=52, rotation_mode="anchor")
     ax.text(-1.5, 4.6, "região impossível\n(à esquerda do limite)", color="#d03b3b", fontsize=9, va="top")
     for m, c, eta, req, _lim in dados:
         k = ESQUEMAS.index((m, c))
         ax.plot(req, eta, marker=MARCADORES[k], markersize=9, linestyle="none", color=CORES[k],
                 markeredgecolor="white", markeredgewidth=1.2)
         dy = -11 if (m, c) == ("bpsk", "manchester") else 0
-        ax.annotate(f"{nome(m, c)} – {eta:g} bit/s/Hz, {req:.1f} dB", (req, eta), xytext=(9, dy),
+        ax.annotate(f"{nome(m, c)} – {curto(eta)} bit/s/Hz, {br(req, 1)} dB", (req, eta), xytext=(9, dy),
                     textcoords="offset points", va="center", fontsize=9, color=TINTA2,
                     annotation_clip=False)
     ax.set_xlim(-2, 16)
     ax.set_ylim(0, 5)
-    ax.set_title("Eficiência espectral × Eb/N0 necessário (BER = 1e-5)")
+    ax.set_title("Eficiência espectral × Eb/N0 necessário (BER = 10⁻⁵)")
     ax.set_xlabel("Eb/N0 (dB)")
     ax.set_ylabel("Eficiência espectral (bit/s/Hz)")
     salvar(plt, fig, pasta, "eficiencia_shannon.png")
@@ -239,10 +252,11 @@ def grafico_eficiencia(plt, dados: list[tuple], pasta: Path) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    ap = argparse.ArgumentParser(description="Experimentos do Trabalho 2")
+    ap = argparse.ArgumentParser(description="Experimentos do Trabalho 2: curvas de BER, constelações, "
+                                             "eficiência espectral e mensagem de teste")
     ap.add_argument("--rapido", action="store_true", help="menos bits por ponto (teste)")
-    ap.add_argument("--pasta", default=str(PASTA / "resultados"))
-    ap.add_argument("--semente", type=int, default=2026)
+    ap.add_argument("--pasta", default=str(PASTA / "resultados"), help="pasta das saídas (padrão: resultados/)")
+    ap.add_argument("--semente", type=int, default=2026, help="semente do gerador aleatório (padrão: 2026)")
     args = ap.parse_args()
 
     pasta = Path(args.pasta)

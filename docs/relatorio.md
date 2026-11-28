@@ -152,7 +152,7 @@ Eb/N0 necessário para BER = 10⁻⁵ (pela teoria, confirmada pelas simulaçõe
 
 ![BER × SNR](../resultados/ber_snr.png)
 
-As mesmas curvas, deslocadas horizontalmente de 10·log10(η). Para BER = 10⁻⁵: BPSK + Manchester 6,58 dB, BPSK + NRZ 9,59 dB, 16-QAM + Manchester 13,57 dB e 16-QAM + NRZ 19,45 dB.
+As mesmas curvas, deslocadas horizontalmente de 10·log10(η). Para BER = 10⁻⁵: BPSK + Manchester 6,58 dB, BPSK + NRZ 9,59 dB, 16-QAM + Manchester 13,57 dB e 16-QAM + NRZ 19,46 dB.
 
 ### 5.3 Constelações recebidas
 
@@ -190,9 +190,9 @@ Os números de erros batem com a BER esperada: a 6 dB, a teoria prevê 2,8·10�
 
 ### 6.1 Comparação entre as modulações: BPSK × 16-QAM
 
-Com o mesmo código de linha (NRZ), a 16-QAM precisa de **3,84 dB a mais de Eb/N0** que o BPSK para a mesma BER de 10⁻⁵ (13,43 contra 9,59 dB), mas transmite **4 vezes mais bits na mesma banda** (4 contra 1 bit/s/Hz).
+Com o mesmo código de linha (NRZ), a 16-QAM precisa de **3,85 dB a mais de Eb/N0** que o BPSK para a mesma BER de 10⁻⁵ (13,43 contra 9,59 dB), mas transmite **4 vezes mais bits na mesma banda** (4 contra 1 bit/s/Hz).
 
-O motivo está nas constelações: o BPSK tem 2 pontos, a uma distância de 2 entre si. A 16-QAM tem 16 pontos com a mesma energia média, então os vizinhos ficam a 2/√10 ≈ 0,63, cerca de 3 vezes mais perto. Para o ruído levar um símbolo ao vizinho, basta um desvio bem menor. Em termos de SNR, a diferença é ainda maior (19,45 contra 9,59 dB para 10⁻⁵, quase 10 dB), porque cada símbolo da 16-QAM carrega 4 bits.
+O motivo está nas constelações: o BPSK tem 2 pontos, a uma distância de 2 entre si. A 16-QAM tem 16 pontos com a mesma energia média, então os vizinhos ficam a 2/√10 ≈ 0,63, cerca de 3 vezes mais perto. Para o ruído levar um símbolo ao vizinho, basta um desvio bem menor. Em termos de SNR, a diferença é ainda maior (19,46 contra 9,59 dB para 10⁻⁵, quase 10 dB), porque cada símbolo da 16-QAM carrega 4 bits.
 
 É a troca entre **potência e banda**: o BPSK é a escolha para enlaces com pouca potência e banda sobrando (por exemplo, satélites e sondas espaciais); a 16-QAM, para enlaces com boa SNR e banda cara (Wi-Fi, 4G e 5G mudam de modulação conforme a qualidade do sinal).
 
@@ -274,7 +274,7 @@ O `validar.py` confere a implementação antes dos experimentos. As 27 verifica�
 
 O sistema implementa a cadeia completa pedida (ASCII → código de linha → modulação → AWGN → demodulação → decodificação → BER), e as BERs simuladas coincidem com as teóricas nos 4 esquemas, de 0 a 14 dB.
 
-Os resultados mostram as duas trocas centrais de um enlace digital. A **modulação** troca potência por banda: a 16-QAM transmite 4 vezes mais bits por Hz que o BPSK, ao custo de 3,84 dB a mais de Eb/N0. A **codificação de linha** troca banda por propriedades do sinal: o Manchester não muda a BER do BPSK, mas dobra a banda em troca de sincronismo e nível médio zero. Combinar os dois sem cuidado tem custo, como mostrou a 16-QAM + Manchester, que usa só 4 pontos e perde 0,97 dB para uma QPSK de mesma eficiência. Como nenhum esquema usa código corretor, todos ficam a 7,7 dB ou mais do limite de Shannon.
+Os resultados mostram as duas trocas centrais de um enlace digital. A **modulação** troca potência por banda: a 16-QAM transmite 4 vezes mais bits por Hz que o BPSK, ao custo de 3,85 dB a mais de Eb/N0. A **codificação de linha** troca banda por propriedades do sinal: o Manchester não muda a BER do BPSK, mas dobra a banda em troca de sincronismo e nível médio zero. Combinar os dois sem cuidado tem custo, como mostrou a 16-QAM + Manchester, que usa só 4 pontos e perde 0,97 dB para uma QPSK de mesma eficiência. Como nenhum esquema usa código corretor, todos ficam a 7,7 dB ou mais do limite de Shannon.
 
 ---
 
@@ -294,10 +294,3 @@ Os resultados mostram as duas trocas centrais de um enlace digital. A **modulaç
 - A contagem de pares Manchester inválidos foi pensada como medida de erros. Os testes mostraram que ela acusa bem mais pares do que bits errados (por exemplo, 41 pares para 5 bits errados no BPSK + Manchester a 2 dB), e ela passou a ser apresentada como alarme de canal ruim, e não como contagem de erros.
 
 ---
-
-## Referências
-
-- BOTH, C. B. *Redes de Computadores: Internetworking, Roteamento e Transmissão*. Notas de aula 10 a 14 (meios de transmissão, capacidade de canais, códigos de linha, modulação e quantização). UNISINOS, 2026.
-- HAYKIN, S. *Communication Systems*. 4. ed. New York: Wiley, 2001.
-- PROAKIS, J. G.; SALEHI, M. *Digital Communications*. 5. ed. New York: McGraw-Hill, 2008.
-- IEEE. *IEEE 802.3 – Standard for Ethernet* (codificação Manchester do 10BASE-T).

@@ -150,7 +150,7 @@ Resumo dos resultados (detalhes e análise no [relatório](docs/relatorio.md)):
 |---|---|---|---|
 | BPSK + NRZ | 1 bit/s/Hz | 9,59 dB | 9,59 dB |
 | BPSK + Manchester | 0,5 bit/s/Hz | 9,59 dB | 6,58 dB |
-| 16-QAM + NRZ | 4 bit/s/Hz | 13,43 dB | 19,45 dB |
+| 16-QAM + NRZ | 4 bit/s/Hz | 13,43 dB | 19,46 dB |
 | 16-QAM + Manchester | 2 bit/s/Hz | 10,56 dB | 13,57 dB |
 
 ![BER × Eb/N0](resultados/ber_ebn0.png)

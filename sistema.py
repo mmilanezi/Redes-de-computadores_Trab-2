@@ -76,10 +76,13 @@ def main() -> None:
         print(f"Canal     : AWGN, Eb/N0 = {curto(args.ebn0)} dB (SNR = {br(r.snr_db)} dB)")
     print(f"Enviado   : {args.mensagem}")
     print(f"Recebido  : {bits_para_texto(r.bits_recebidos)}")
+    erros = np.count_nonzero(bits != r.bits_recebidos)
     print(f"Bits      : {len(bits)} em {r.n_simbolos} símbolos; "
-          f"{np.count_nonzero(bits != r.bits_recebidos)} errados (BER = {cient(r.ber, 2)})")
+          f"{erros} {'errado' if erros == 1 else 'errados'} (BER = {cient(r.ber, 2)})")
     if r.pares_invalidos is not None:
-        print(f"Detecção  : {r.pares_invalidos} pares Manchester inválidos "
+        pares = ("par Manchester inválido" if r.pares_invalidos == 1
+                 else "pares Manchester inválidos")
+        print(f"Detecção  : {r.pares_invalidos} {pares} "
               "(chips corrompidos; não é o número de bits errados)")
 
 

@@ -94,7 +94,7 @@ Canal     : AWGN, Eb/N0 = 6 dB (SNR = 9,01 dB)
 Enviado   : Redes de Computadores
 Recebido  : Redes de ComPutadore3
 Bits      : 168 em 84 símbolos; 2 errados (BER = 1,19e-02)
-Detecção  : 26 pares Manchester inválidos (chips corrompidos; não é o número de bits errados)
+Detecção  : 26 pares Manchester inválidos 
 ```
 
 Como ler a saída:
@@ -206,4 +206,4 @@ Para acrescentar uma modulação ou um código de linha, basta escrever as funç
 
 ## 6. Vídeo
 
-Demonstração da execução e dos resultados (até 5 min): *(link do YouTube)*
+Demonstração da execução e dos resultados: *[Link do Video](https://youtu.be/d0HzzZa1VWg)*

@@ -82,8 +82,8 @@ def main() -> None:
     if r.pares_invalidos is not None:
         pares = ("par Manchester inválido" if r.pares_invalidos == 1
                  else "pares Manchester inválidos")
-        print(f"Detecção  : {r.pares_invalidos} {pares} "
-              "(chips corrompidos; não é o número de bits errados)")
+        print(f"Detecção  : {r.pares_invalidos} {pares}"
+              )
 
 
 if __name__ == "__main__":
